@@ -3,7 +3,7 @@ import sys
 import time
 from datetime import datetime
 
-# Небуферизований вивід — повідомлення з'являються одразу
+# Unbuffered stdout so progress logs appear immediately
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(line_buffering=True)
 
@@ -25,7 +25,7 @@ def main() -> None:
     import numpy as np
     import pandas as pd
 
-    log("Імпорт sentence_transformers (завантажує torch — на WSL+/mnt/d це 2–5 хв, зачекайте)...")
+    log("Importing sentence_transformers (loads torch; first import may take a few minutes)...")
     t0 = time.time()
     from sentence_transformers import SentenceTransformer
 
